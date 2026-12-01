@@ -6,6 +6,10 @@
   "license": "AGPL-3.0-only",
   "author": "DamienVesper",
   "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*",
+    "#utils/*": "./src/utils/*"
+  },
   "scripts": {
     "fmt": "bun fmt",
     "fmt:ci": "bun fmt --check",

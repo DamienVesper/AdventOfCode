@@ -1,10 +1,6 @@
 <div align="center">
-    <img src="https://www.smarty.com/img/1600-900-Advent-of-Code-2023.png" alt="Advent Of Code 2023 banner">
-    <hr />
-</div>
-
-<div align="center">
-    <img src="https://img.shields.io/badge/node.js%20-%23339933.svg?style=for-the-badge&logo=nodedotjs&logoColor=white" />
+    <img src="https://img.shields.io/badge/bun%20-%23000000.svg?style=for-the-badge&logo=bun">
+    <img src="https://img.shields.io/badge/typescript-%233178C6?style=for-the-badge&logo=typescript&logoColor=white">
     <img src="https://img.shields.io/badge/javascript%20-%23323330?style=for-the-badge&logo=javascript" />
     <img src="https://img.shields.io/badge/python-%23FFD343?style=for-the-badge&logo=python&logoColor=black" />
     <img src="https://img.shields.io/badge/ruby-%23CC342D?style=for-the-badge&logo=ruby&logoColor=white" />
