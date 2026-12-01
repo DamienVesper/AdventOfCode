@@ -1,23 +1,29 @@
-import * as path from 'path';
-import * as fs from 'fs';
-import { fileURLToPath } from 'url';
+import * as fs from "fs";
+import * as path from "path";
+import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const data = fs.readFileSync(path.resolve(__dirname, `./input.txt`), `utf-8`);
 
 const main = async () => {
-    const monkeys = data.split(`\n\n`).map(x => x.trim()).map(x => {
-        const data = x.split(`\n`).map(x => x.trim());
+    const monkeys = data
+        .split(`\n\n`)
+        .map(x => x.trim())
+        .map(x => {
+            const data = x.split(`\n`).map(x => x.trim());
 
-        const items = data[1].slice(16).split(`, `).map(x => parseInt(x));
-        const operation = data[2].slice(17);
-        const test = parseInt(data[3].slice(19));
+            const items = data[1]
+                .slice(16)
+                .split(`, `)
+                .map(x => parseInt(x));
+            const operation = data[2].slice(17);
+            const test = parseInt(data[3].slice(19));
 
-        const doIfTrue = parseInt(data[4].slice(25));
-        const doIfFalse = parseInt(data[5].slice(26));
+            const doIfTrue = parseInt(data[4].slice(25));
+            const doIfFalse = parseInt(data[5].slice(26));
 
-        return { items, operation, test, doIfTrue, doIfFalse, monkeyBusiness: 0 };
-    });
+            return { items, operation, test, doIfTrue, doIfFalse, monkeyBusiness: 0 };
+        });
 
     for (let i = 0; i < 20; i++) {
         for (let j = 0; j < monkeys.length; j++) {

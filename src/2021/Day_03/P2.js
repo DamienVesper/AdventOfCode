@@ -2,7 +2,10 @@ const fs = require(`fs`);
 const path = require(`path`);
 
 const getO2Rating = (nums, index) => {
-    const mostCommonBit = nums.filter(x => x.charAt(index) === `1`).length >= nums.filter(x => x.charAt(index) === `0`).length ? `1` : `0`;
+    const mostCommonBit =
+        nums.filter(x => x.charAt(index) === `1`).length >= nums.filter(x => x.charAt(index) === `0`).length
+            ? `1`
+            : `0`;
     const newNums = nums.filter(x => x.charAt(index) === mostCommonBit);
 
     if (newNums.length > 1) return getO2Rating(newNums, index + 1);
@@ -10,7 +13,10 @@ const getO2Rating = (nums, index) => {
 };
 
 const getCO2Rating = (nums, index) => {
-    const leastCommonBit = nums.filter(x => x.charAt(index) === `0`).length <= nums.filter(x => x.charAt(index) === `1`).length ? `0` : `1`;
+    const leastCommonBit =
+        nums.filter(x => x.charAt(index) === `0`).length <= nums.filter(x => x.charAt(index) === `1`).length
+            ? `0`
+            : `1`;
     const newNums = nums.filter(x => x.charAt(index) === leastCommonBit);
 
     if (newNums.length > 1) return getCO2Rating(newNums, index + 1);

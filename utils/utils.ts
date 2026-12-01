@@ -22,12 +22,13 @@ export const createGrid = (x: number, y: number, a: number): number[] => {
  */
 export const searchForWord = (grid: string[][], str: string, x: number, y: number, vx: number, vy: number): boolean => {
     if (
-        x + (str.length - 1) * vx >= grid[0].length
-        || x + (str.length - 1) * vx < 0
-        || y + (str.length - 1) * vy >= grid.length
-        || y + (str.length - 1) * vy < 0
-    ) return false;
+        x + (str.length - 1) * vx >= grid[0].length ||
+        x + (str.length - 1) * vx < 0 ||
+        y + (str.length - 1) * vy >= grid.length ||
+        y + (str.length - 1) * vy < 0
+    )
+        return false;
 
-    for (let k = 0; k < str.length; k++) if (grid[y + (vy * k)][x + (vx * k)] !== str[k]) return false;
+    for (let k = 0; k < str.length; k++) if (grid[y + vy * k][x + vx * k] !== str[k]) return false;
     return true;
 };

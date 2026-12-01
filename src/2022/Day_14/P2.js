@@ -1,12 +1,15 @@
-import * as path from 'path';
-import * as fs from 'fs';
-import { fileURLToPath } from 'url';
+import * as fs from "fs";
+import * as path from "path";
+import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const data = fs.readFileSync(path.resolve(__dirname, `./input.txt`), `utf-8`);
 
 const main = async () => {
-    const lines = data.split(`\n`).map(x => x.trim()).map(x => x.split(` -> `).map(x => x.split(`,`).map(x => parseInt(x))));
+    const lines = data
+        .split(`\n`)
+        .map(x => x.trim())
+        .map(x => x.split(` -> `).map(x => x.split(`,`).map(x => parseInt(x))));
 
     let xBounds = [null, null];
     const yBounds = [-1, null];
@@ -16,8 +19,14 @@ const main = async () => {
         const y = [null, null];
 
         for (const coord of line) {
-            if (x[0] === null) { x[0] = coord[0]; x[1] = coord[0]; }
-            if (y[0] === null) { y[0] = coord[1]; y[1] = coord[1]; }
+            if (x[0] === null) {
+                x[0] = coord[0];
+                x[1] = coord[0];
+            }
+            if (y[0] === null) {
+                y[0] = coord[1];
+                y[1] = coord[1];
+            }
 
             x[0] = Math.min(coord[0], x[0]);
             x[1] = Math.max(coord[0], x[1]);

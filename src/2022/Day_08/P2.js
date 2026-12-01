@@ -1,6 +1,6 @@
-import * as path from 'path';
-import * as fs from 'fs';
-import { fileURLToPath } from 'url';
+import * as fs from "fs";
+import * as path from "path";
+import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const data = fs.readFileSync(path.resolve(__dirname, `./input.txt`), `utf-8`);
@@ -15,8 +15,7 @@ const main = async () => {
 
     const scores = {};
     for (let i = 0; i < lines.length; i++) {
-        for (let j = 0; j < lines.length; j++)
-            scores[`${i}:${j}`] = 1;
+        for (let j = 0; j < lines.length; j++) scores[`${i}:${j}`] = 1;
     }
 
     for (let i = 0; i < xMap.length; i++) {
@@ -69,8 +68,7 @@ const main = async () => {
 
     let ans = 0;
     for (let i = 0; i < Math.sqrt(Object.keys(scores).length); i++) {
-        for (let j = 0; j < Math.sqrt(Object.keys(scores).length); j++)
-            ans = Math.max(ans, scores[`${i}:${j}`]);
+        for (let j = 0; j < Math.sqrt(Object.keys(scores).length); j++) ans = Math.max(ans, scores[`${i}:${j}`]);
     }
 
     fs.writeFileSync(path.resolve(__dirname, `./output.txt`), String(ans));

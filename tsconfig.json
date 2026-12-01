@@ -1,33 +1,19 @@
 {
-    "compilerOptions": {
-        "lib": ["ESNext", "DOM", "DOM.Iterable"],
-        "module": "ESNext",
-        "target": "ESNext",
-
-        "moduleResolution": "Bundler",
-
-        "strict": true,
-        "strictNullChecks": true,
-        "alwaysStrict": true,
-        "skipLibCheck": true,
-        "sourceMap": true,
-        "noEmit": true,
-        "allowJs": true,
-        "checkJs": true,
-
-        "esModuleInterop": true,
-        "allowSyntheticDefaultImports": true,
-        "resolveJsonModule": true,
-        "verbatimModuleSyntax": true,
-        "isolatedModules": true,
-    },
-    "include": [
-        "src/**/*.ts",
-        "utils/**/*.js",
-        "utils/**/*.ts",
-        "aoc.ts"
-    ],
-    "exclude": [
-        "node_modules"
-    ]
+  "$schema": "https://www.schemastore.org/tsconfig.json",
+  "compilerOptions": {
+    "moduleResolution": "bundler",
+    "module": "esnext",
+    "target": "esnext",
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "noImplicitAny": true,
+    "noImplicitThis": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "newLine": "lf",
+    "types": ["bun"]
+  },
+  "include": ["src"],
+  "exclude": ["**/node_modules/**", "**/build/**"]
 }

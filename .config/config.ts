@@ -1,13 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import yargs from 'yargs';
-import { hideBin } from 'yargs/helpers';
-
-import * as dotenv from 'dotenv';
+import * as dotenv from "dotenv";
+import yargs from "yargs";
+import { hideBin } from "yargs/helpers";
 dotenv.config();
 
 interface Args {
-    mode: `init` | `input` | `run` | `output`
-
+    mode: `init` | `input` | `run` | `output`;
 }
 
 const date = new Date(new Date().valueOf() + 36e5);

@@ -1,6 +1,6 @@
-import * as path from 'path';
-import * as fs from 'fs';
-import { fileURLToPath } from 'url';
+import * as fs from "fs";
+import * as path from "path";
+import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const data = fs.readFileSync(path.resolve(__dirname, `./input.txt`), `utf-8`);
@@ -11,7 +11,10 @@ const main = async () => {
     let ans = 0;
     for (const line of lines) {
         const cals = line.split(`\n`).map(x => parseInt(x.trim()));
-        ans = Math.max(ans, cals.reduce((a, b) => a + b));
+        ans = Math.max(
+            ans,
+            cals.reduce((a, b) => a + b)
+        );
     }
 
     fs.writeFileSync(path.resolve(__dirname, `./output.txt`), String(ans));

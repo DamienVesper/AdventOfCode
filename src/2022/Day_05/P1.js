@@ -1,14 +1,32 @@
-import * as path from 'path';
-import * as fs from 'fs';
-import { fileURLToPath } from 'url';
+import * as fs from "fs";
+import * as path from "path";
+import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const data = fs.readFileSync(path.resolve(__dirname, `./input.txt`), `utf-8`);
 
 const main = async () => {
-    const steps = data.split(`\n\n`)[1].split(`\n`).map(x => x.trim().split(/\s/g).filter(x => !isNaN(parseInt(x))).map(x => parseInt(x)));
+    const steps = data
+        .split(`\n\n`)[1]
+        .split(`\n`)
+        .map(x =>
+            x
+                .trim()
+                .split(/\s/g)
+                .filter(x => !isNaN(parseInt(x)))
+                .map(x => parseInt(x))
+        );
 
-    const rCrates = data.split(`\n\n`)[0].split(`\n`).slice(0, -1).map(x => x.replace(/\s{4}/g, `-`).replace(/\s|\[|]/g, ``).split(``));
+    const rCrates = data
+        .split(`\n\n`)[0]
+        .split(`\n`)
+        .slice(0, -1)
+        .map(x =>
+            x
+                .replace(/\s{4}/g, `-`)
+                .replace(/\s|\[|]/g, ``)
+                .split(``)
+        );
     const crates = new Array(rCrates[0].length).fill([]);
 
     for (let i = 0; i < rCrates[0].length; i++) {

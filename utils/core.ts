@@ -1,4 +1,4 @@
-import AdventClient from './AdventClient';
+import AdventClient from "./AdventClient";
 
 const core = {
     aoc: new AdventClient()

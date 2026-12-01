@@ -1,6 +1,6 @@
-import * as path from 'path';
-import * as fs from 'fs';
-import { fileURLToPath } from 'url';
+import * as fs from "fs";
+import * as path from "path";
+import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const data = fs.readFileSync(path.resolve(__dirname, `./input.txt`), `utf-8`);
@@ -15,10 +15,7 @@ const main = async () => {
     for (const line of lines) {
         const [a, b] = line.split(` `).map(x => x.trim());
 
-        const won
-        = (a === `C` && b === `X`)
-        || (a === `A` && b === `Y`)
-        || (a === `B` && b === `Z`);
+        const won = (a === `C` && b === `X`) || (a === `A` && b === `Y`) || (a === `B` && b === `Z`);
 
         const draw = aS.indexOf(a) === bS.indexOf(b);
 

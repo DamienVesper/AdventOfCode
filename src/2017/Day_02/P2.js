@@ -9,7 +9,11 @@ const main = async () => {
 
         const lines = data.split(`\n`).map(x => x.trim());
         for (const line of lines) {
-            const coords = line.split(/\s+/).map(x => parseInt(x)).sort((a, b) => a - b).reverse();
+            const coords = line
+                .split(/\s+/)
+                .map(x => parseInt(x))
+                .sort((a, b) => a - b)
+                .reverse();
 
             let found = false;
             for (let i = 0; i < coords.length; i++) {

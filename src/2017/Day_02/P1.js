@@ -9,8 +9,11 @@ const main = async () => {
 
         const lines = data.split(`\n`).map(x => x.trim());
         for (const line of lines) {
-            const coords = line.split(/\s+/).map(x => parseInt(x)).sort((a, b) => a - b);
-            ans += (coords.pop() - coords[0]);
+            const coords = line
+                .split(/\s+/)
+                .map(x => parseInt(x))
+                .sort((a, b) => a - b);
+            ans += coords.pop() - coords[0];
         }
 
         console.log(`Result: ${ans}`);

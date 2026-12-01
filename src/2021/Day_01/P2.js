@@ -14,7 +14,8 @@ const main = async () => {
         for (let i = 0; i < elevations.length; i++) {
             if (elevations[i + 2] == null) break;
 
-            const currentElevationSum = parseInt(elevations[i]) + parseInt(elevations[i + 1]) + parseInt(elevations[i + 2]);
+            const currentElevationSum =
+                parseInt(elevations[i]) + parseInt(elevations[i + 1]) + parseInt(elevations[i + 2]);
 
             if (prevElevationSum === null) {
                 prevElevationSum = parseInt(currentElevationSum);

@@ -1,7 +1,7 @@
-import axios from 'axios';
+import axios from "axios";
+import qs from "qs";
 
-import qs from 'qs';
-import config from '../.config/config';
+import config from "../.config/config";
 
 /**
  * Advent of Code Interfacing Client
@@ -12,7 +12,11 @@ class AdventClient {
      * Get the input of the day specified in the configuration.
      */
     getInput = async (): Promise<any> => {
-        const res = await axios.get(`https://adventofcode.com/${config.year}/day/${config.day}/input`, { headers: { Cookie: `session=${config.sessionSecret}` } }).catch(() => console.error(`That day is not available yet!`));
+        const res = await axios
+            .get(`https://adventofcode.com/${config.year}/day/${config.day}/input`, {
+                headers: { Cookie: `session=${config.sessionSecret}` }
+            })
+            .catch(() => console.error(`That day is not available yet!`));
         if (res?.data !== undefined) return res.data.slice(0, res.data.length - 1);
     };
 
@@ -35,9 +39,10 @@ class AdventClient {
                 [`Content-Type`]: `application/x-www-form-urlencoded`
             }
         }).then(res => {
-            console.log(res.data.includes(`That's the right answer!`)
-                ? `200 OK | Correct Answer Submitted`
-                : `200 OK | Incorrect Answer Submitted`
+            console.log(
+                res.data.includes(`That's the right answer!`)
+                    ? `200 OK | Correct Answer Submitted`
+                    : `200 OK | Incorrect Answer Submitted`
             );
         });
     };

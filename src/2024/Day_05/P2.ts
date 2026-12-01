@@ -1,6 +1,6 @@
-import * as path from 'path';
-import * as fs from 'fs';
-import { fileURLToPath } from 'url';
+import * as fs from "fs";
+import * as path from "path";
+import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const data = fs.readFileSync(path.resolve(__dirname, `./input.txt`), `utf-8`);
@@ -24,25 +24,27 @@ const main = async () => {
     const rules = rdata[0].split(`\n`).map(x => x.split(`|`).map(x => parseInt(x)));
     const updates = rdata[1].split(`\n`).map(x => x.split(`,`).map(x => parseInt(x)));
 
-    const ans = updates.map(x => {
-        let fails = rulesFailed(x, rules);
-        if (fails.length === 0) return 0;
+    const ans = updates
+        .map(x => {
+            let fails = rulesFailed(x, rules);
+            if (fails.length === 0) return 0;
 
-        while (fails.length !== 0) {
-            for (const fail of fails) {
-                for (let i = 0; i < x.length; i++) {
-                    const track = x.splice(x.indexOf(fail[1]), 1)[0]; // only need to move one
-                    x.splice(i, 0, fail[1]);
+            while (fails.length !== 0) {
+                for (const fail of fails) {
+                    for (let i = 0; i < x.length; i++) {
+                        const track = x.splice(x.indexOf(fail[1]), 1)[0]; // only need to move one
+                        x.splice(i, 0, fail[1]);
 
-                    if (rulesFailed(x, rules, track).length === 0) break;
+                        if (rulesFailed(x, rules, track).length === 0) break;
+                    }
                 }
+
+                fails = rulesFailed(x, rules);
             }
 
-            fails = rulesFailed(x, rules);
-        }
-
-        return x[Math.floor(x.length / 2)];
-    }).reduce((a, b) => a + b);
+            return x[Math.floor(x.length / 2)];
+        })
+        .reduce((a, b) => a + b);
 
     fs.writeFileSync(path.resolve(__dirname, `./output.txt`), String(ans));
 

@@ -1,6 +1,6 @@
-import * as path from 'path';
-import * as fs from 'fs';
-import { fileURLToPath } from 'url';
+import * as fs from "fs";
+import * as path from "path";
+import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const data = fs.readFileSync(path.resolve(__dirname, `./input.txt`), `utf-8`);
@@ -16,10 +16,13 @@ const doCycle = () => {
 };
 
 const main = async () => {
-    const lines = data.split(`\n`).map(x => x.trim()).map(x => {
-        const data = x.split(` `);
-        return [data[0], parseInt(data[1])];
-    });
+    const lines = data
+        .split(`\n`)
+        .map(x => x.trim())
+        .map(x => {
+            const data = x.split(` `);
+            return [data[0], parseInt(data[1])];
+        });
 
     for (let i = 1; i <= lines.length; i++) {
         const line = lines[i - 1];

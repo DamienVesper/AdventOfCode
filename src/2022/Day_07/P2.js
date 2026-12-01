@@ -1,6 +1,6 @@
-import * as path from 'path';
-import * as fs from 'fs';
-import { fileURLToPath } from 'url';
+import * as fs from "fs";
+import * as path from "path";
+import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const data = fs.readFileSync(path.resolve(__dirname, `./input.txt`), `utf-8`);
@@ -61,8 +61,7 @@ const main = async () => {
     const remainder = 7e7 - tree[`/`];
     let ans = 7e7;
 
-    for (const dir of Object.values(tree).sort())
-        if ((remainder + dir) >= 3e7) ans = Math.min(ans, dir);
+    for (const dir of Object.values(tree).sort()) if (remainder + dir >= 3e7) ans = Math.min(ans, dir);
 
     fs.writeFileSync(path.resolve(__dirname, `./output.txt`), String(ans));
 

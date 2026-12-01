@@ -3,7 +3,7 @@ const path = require(`path`);
 const fs = require(`fs`);
 
 class Bingo {
-    constructor () {
+    constructor() {
         this.called = [];
         this.boards = [];
 
@@ -32,7 +32,7 @@ class Bingo {
 }
 
 class Board {
-    constructor (data) {
+    constructor(data) {
         this.data = data;
         this.bingo = false;
 
@@ -45,8 +45,7 @@ class Board {
         if (!nums.includes(num)) return undefined;
 
         for (let i = 0; i < 5; i++) {
-            for (let j = 0; j < 5; j++)
-                if (this.data[i][j] === num) return [i, j];
+            for (let j = 0; j < 5; j++) if (this.data[i][j] === num) return [i, j];
         }
     };
 
@@ -101,7 +100,11 @@ const main = async () => {
         if (err) throw err;
 
         const lines = data.split(`\n`).map(x => x.trim());
-        const calledNums = lines.shift().trim().split(`,`).map(x => parseInt(x));
+        const calledNums = lines
+            .shift()
+            .trim()
+            .split(`,`)
+            .map(x => parseInt(x));
 
         const bingo = new Bingo();
 

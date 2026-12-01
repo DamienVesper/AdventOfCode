@@ -1,6 +1,6 @@
-import * as path from 'path';
-import * as fs from 'fs';
-import { fileURLToPath } from 'url';
+import * as fs from "fs";
+import * as path from "path";
+import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const data = fs.readFileSync(path.resolve(__dirname, `./input.txt`), `utf-8`);
@@ -35,19 +35,27 @@ const moveTail = i => {
     const deltaX = head.x - tail.x;
     const deltaY = head.y - tail.y;
 
-    if (
-        (Math.abs(deltaX) === 1)
-        && (Math.abs(deltaY) === 1)
-    ) return;
+    if (Math.abs(deltaX) === 1 && Math.abs(deltaY) === 1) return;
 
     if (deltaX === -2 && deltaY === 0) tail.x--;
     else if (deltaX === 2 && deltaY === 0) tail.x++;
     else if (deltaX === 0 && deltaY === 2) tail.y++;
     else if (deltaX === 0 && deltaY === -2) tail.y--;
+    else if (deltaX > 0 && deltaY > 0) {
+        tail.x++;
+        tail.y++;
+    } else if (deltaX > 0 && deltaY < 0) {
+        tail.x++;
+        tail.y--;
+    } else if (deltaX < 0 && deltaY > 0) {
+        tail.x--;
+        tail.y++;
+    } else if (deltaX < 0 && deltaY < 0) {
+        tail.x--;
+        tail.y--;
+    }
 
-    else if (deltaX > 0 && deltaY > 0) { tail.x++; tail.y++; } else if (deltaX > 0 && deltaY < 0) { tail.x++; tail.y--; } else if (deltaX < 0 && deltaY > 0) { tail.x--; tail.y++; } else if (deltaX < 0 && deltaY < 0) { tail.x--; tail.y--; }
-
-    if (i < (rope.length - 2)) moveTail(i + 1);
+    if (i < rope.length - 2) moveTail(i + 1);
 };
 
 const main = async () => {
@@ -55,7 +63,7 @@ const main = async () => {
 
     const steps = [];
     for (const line of lines) {
-        const [direction, magnitude] = line.split(/\s/g).map((x, i) => i === 1 ? parseInt(x) : x);
+        const [direction, magnitude] = line.split(/\s/g).map((x, i) => (i === 1 ? parseInt(x) : x));
         for (let i = 0; i < magnitude; i++) steps.push(direction);
     }
 

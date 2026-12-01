@@ -1,6 +1,6 @@
-import * as path from 'path';
-import * as fs from 'fs';
-import { fileURLToPath } from 'url';
+import * as fs from "fs";
+import * as path from "path";
+import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const data = fs.readFileSync(path.resolve(__dirname, `./input.txt`), `utf-8`);
@@ -15,10 +15,10 @@ const checkBad = nums => {
             const prev = nums[i - 1];
 
             if (prev < f) {
-                isIncreasing === undefined ? isIncreasing = true : void 0;
+                isIncreasing === undefined ? (isIncreasing = true) : void 0;
                 isSafe = isSafe && isIncreasing && !isDecreasing;
             } else if (prev > f) {
-                isDecreasing === undefined ? isDecreasing = true : void 0;
+                isDecreasing === undefined ? (isDecreasing = true) : void 0;
                 isSafe = isSafe && isDecreasing && !isIncreasing;
             } else isSafe = false;
 
@@ -40,7 +40,7 @@ const main = async () => {
         if (!isSafe) {
             nums.forEach((f, i) => {
                 const newNums = nums.slice(0, i).concat(nums.slice(i + 1, nums.length));
-                isSafe !== undefined ? isSafe = checkBad(newNums) : void 0;
+                isSafe !== undefined ? (isSafe = checkBad(newNums)) : void 0;
                 if (isSafe) {
                     isSafe = undefined;
                     ans++;

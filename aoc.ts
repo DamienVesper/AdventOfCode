@@ -4,13 +4,12 @@
  * @author DamienVesper
  */
 
-import config from './.config/config.js';
+import * as fs from "fs";
+import * as path from "path";
+import { fileURLToPath } from "url";
 
-import * as path from 'path';
-import * as fs from 'fs';
-import { fileURLToPath } from 'url';
-
-import core from './utils/core.js';
+import config from "./.config/config.js";
+import core from "./utils/core.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const client = core.aoc;
@@ -28,7 +27,8 @@ const main = async () => {
             fs.writeFileSync(path.resolve(folderPath, `P2.js`), template, `utf-8`);
 
             console.log(`Succesfully initialized files for day ${day}.`);
-        } else console.log(`[ERROR]: Directory already exists. Please remove the directory and run this command again.`);
+        } else
+            console.log(`[ERROR]: Directory already exists. Please remove the directory and run this command again.`);
     } else if (config.mode === `input`) {
         if (!fs.existsSync(folderPath)) fs.mkdirSync(folderPath);
 

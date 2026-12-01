@@ -2,7 +2,7 @@ const path = require(`path`);
 const fs = require(`fs`);
 
 class Lanternfish {
-    constructor (timer) {
+    constructor(timer) {
         this.timer = timer;
         this.children = [];
     }
