@@ -1,4 +1,4 @@
-interface SolutionOpts<T> {
+export interface SolutionOpts<T> {
     /**
      * The year the problem was released.
      */
