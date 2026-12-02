@@ -11,7 +11,7 @@
     "#utils/*": "./src/utils/*"
   },
   "scripts": {
-    "cli": "bun ./src/cli.ts",
+    "cli": "bun src/cli.ts",
     "fmt": "bun fmt",
     "fmt:ci": "bun fmt --check",
     "lint": "oxlint",
