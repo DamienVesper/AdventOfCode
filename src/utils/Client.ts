@@ -14,8 +14,8 @@ export class Client {
             p2: import.meta.resolve(`${dir}/P2.ts`)
         };
 
-        const sol1 = (await import(solPaths.p1).catch(() => {})) as typeof import("#lib/2026/Day_01/P1.ts");
-        const sol2 = (await import(solPaths.p2).catch(() => {})) as typeof import("#lib/2026/Day_01/P1.ts");
+        const sol1 = (await import(solPaths.p1).catch(() => {})) as typeof import("#lib/2026/Day_01/P1.ts") | undefined;
+        const sol2 = (await import(solPaths.p2).catch(() => {})) as typeof import("#lib/2026/Day_01/P1.ts") | undefined;
 
         const input = await file(new URL(solPaths.input)).text();
         return [
