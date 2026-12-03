@@ -34,8 +34,9 @@ export const util = {
             x + (str.length - 1) * vx < 0 ||
             y + (str.length - 1) * vy >= grid.length ||
             y + (str.length - 1) * vy < 0
-        )
+        ) {
             return false;
+        }
 
         for (let k = 0; k < str.length; k++) if (grid[y + vy * k][x + vx * k] !== str[k]) return false;
         return [x + vx, y + vy];
