@@ -15,7 +15,7 @@
     "fmt": "bun fmt",
     "fmt:ci": "bun fmt --check",
     "lint": "oxlint",
-    "lint:ci": "oxlint --format=github",
+    "lint:ci": "oxlint --format=github --max-warnings=0",
     "lint:fix": "oxlint --fix"
   },
   "dependencies": {
