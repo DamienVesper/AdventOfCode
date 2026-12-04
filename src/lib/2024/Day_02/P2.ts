@@ -1,6 +1,6 @@
 import { Solution } from "#utils/Solution.ts";
 
-function checkBad(nums: number[]) {
+function checkBad(nums: number[]): boolean {
     let isIncreasing: boolean | undefined = undefined;
     let isDecreasing: boolean | undefined = undefined;
     let isSafe = true;
@@ -10,10 +10,10 @@ function checkBad(nums: number[]) {
             const prev = nums[i - 1];
 
             if (prev < f) {
-                isIncreasing === undefined ? (isIncreasing = true) : void 0;
+                isIncreasing ??= true;
                 isSafe = isSafe && isIncreasing && !isDecreasing;
             } else if (prev > f) {
-                isDecreasing === undefined ? (isDecreasing = true) : void 0;
+                isDecreasing ??= true;
                 isSafe = isSafe && isDecreasing && !isIncreasing;
             } else isSafe = false;
 
@@ -40,7 +40,7 @@ export default new Solution({
             if (!isSafe) {
                 nums.forEach((f, i) => {
                     const newNums = nums.slice(0, i).concat(nums.slice(i + 1, nums.length));
-                    isSafe !== undefined ? (isSafe = checkBad(newNums)) : void 0;
+                    if (isSafe !== undefined) isSafe = checkBad(newNums);
                     if (isSafe) {
                         isSafe = undefined;
                         ans++;
@@ -49,7 +49,7 @@ export default new Solution({
                 });
             }
 
-            isSafe && ans++;
+            if (isSafe) ans++;
         }
 
         return ans;

@@ -16,10 +16,11 @@ const getAllPoints = line => {
     const displacement = a === 0 || a === 2 ? dispY : dispX;
     const steps = Math.abs(displacement);
 
-    for (let i = 0; i <= steps; i++)
+    for (let i = 0; i <= steps; i++) {
         points.push(
             `${parseInt(x1) + (a === 1 || a === 2 ? i * (dispX > 0 ? 1 : -1) : 0)}:${parseInt(y1) + (a === 0 || a === 2 ? i * (dispY > 0 ? 1 : -1) : 0)}`
         );
+    }
     return points;
 };
 
@@ -39,8 +40,9 @@ const main = async () => {
                 parseInt(x1) === parseInt(x2) ||
                 parseInt(y1) === parseInt(y2) ||
                 Math.abs(y2 - y1) === Math.abs(x2 - x1)
-            )
+            ) {
                 formattedLines.push(line);
+            }
         }
 
         const rawPoints = [];

@@ -21,10 +21,10 @@ export default new Solution({
                     const prev = nums[i - 1];
 
                     if (prev < f) {
-                        isIncreasing === undefined ? (isIncreasing = true) : void 0;
+                        isIncreasing ??= true;
                         isSafe = isSafe && isIncreasing && !isDecreasing;
                     } else if (prev > f) {
-                        isDecreasing === undefined ? (isDecreasing = true) : void 0;
+                        isDecreasing ??= true;
                         isSafe = isSafe && isDecreasing && !isIncreasing;
                     } else isSafe = false;
 
@@ -32,7 +32,7 @@ export default new Solution({
                 }
             });
 
-            isSafe && ans++;
+            if (isSafe) ans++;
         }
 
         return ans;

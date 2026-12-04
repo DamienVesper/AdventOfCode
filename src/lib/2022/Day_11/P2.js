@@ -38,6 +38,7 @@ const main = async () => {
                 monkey.items.shift();
 
                 const operation = String(monkey.operation);
+                // oxlint-disable-next-line no-eval
                 const res = eval(operation.replace(/old/g, item)) % lcm;
 
                 if (res === Infinity) process.exit();

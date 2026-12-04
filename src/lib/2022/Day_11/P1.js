@@ -35,6 +35,7 @@ const main = async () => {
                 monkey.items.shift();
 
                 const operation = String(monkey.operation);
+                // oxlint-disable-next-line no-eval
                 const res = Math.floor(eval(operation.replace(/old/g, item)) / 3);
 
                 const passesTest = res % test === 0;
