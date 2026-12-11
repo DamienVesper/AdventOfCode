@@ -34,14 +34,22 @@ switch (args.values.mode as Mode) {
         console.log(
             await client.solve({
                 year: Number(args.values.year!),
-                day: Number(args.values.day!)
+                day: Number(args.values.day!),
+                test: false
             })
         );
         break;
     }
 
     case Mode.Test: {
-        // TODO: Implement this.
+        // TODO: Properly implement this.
+        console.log(
+            await client.solve({
+                year: Number(args.values.year!),
+                day: Number(args.values.day!),
+                test: true
+            })
+        );
         break;
     }
 

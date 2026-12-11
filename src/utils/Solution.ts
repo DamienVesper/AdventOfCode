@@ -46,7 +46,7 @@ export class Solution<T> {
      * @param input The input string.
      */
     static solve<T>(solution: Solution<T>, input: string): string {
-        return String(solution.run(solution.parse(input)));
+        return String(solution.run(solution.parse(input.trim())));
     }
 
     /**
