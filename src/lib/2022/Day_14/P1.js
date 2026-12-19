@@ -36,7 +36,7 @@ const main = async () => {
         }
 
         if (xBounds[0] === null) xBounds = [x[0], x[1]];
-        if (yBounds[1] === null) yBounds[1] = y[1];
+        yBounds[1] ??= y[1];
 
         xBounds[0] = Math.min(xBounds[0], x[0]);
         xBounds[1] = Math.max(xBounds[1], x[1]);
