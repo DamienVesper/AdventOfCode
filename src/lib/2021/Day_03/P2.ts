@@ -27,8 +27,7 @@ export default new Solution({
     day: 3,
     part: 2,
     parse(input) {
-        // todo: check why i trimmed here and if it's necessary
-        return input.split("\n").map(x => x.trim());
+        return input.split("\n");
     },
     run(data) {
         return getO2Rating(data, 0) * getCO2Rating(data, 0);

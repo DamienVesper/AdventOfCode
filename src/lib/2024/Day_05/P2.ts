@@ -20,8 +20,8 @@ export default new Solution({
     parse(input) {
         const data = input.split("\n\n");
         return {
-            rules: data[0].split("\n").map(x => x.split("|").map(x => Number(x))),
-            data: data[1].split("\n").map(x => x.split(",").map(x => Number(x)))
+            rules: data[0].split("\n").map(x => x.split("|").map(Number)),
+            data: data[1].split("\n").map(x => x.split(",").map(Number))
         };
     },
     run({ rules, data }) {

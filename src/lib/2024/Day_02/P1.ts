@@ -10,7 +10,7 @@ export default new Solution({
     run(data) {
         let ans = 0;
         for (const line of data) {
-            const nums = line.split(` `).map(x => Number(x));
+            const nums = line.split(` `).map(Number);
 
             let isIncreasing: boolean | undefined = undefined;
             let isDecreasing: boolean | undefined = undefined;

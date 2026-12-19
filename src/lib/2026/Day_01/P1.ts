@@ -5,7 +5,7 @@ export default new Solution({
     day: 1,
     part: 1,
     parse(input) {
-        return input.split("\n").map(x => Number(x));
+        return input.split("\n").map(Number);
     },
     run(data) {
         const counts = new Map<number, number>();

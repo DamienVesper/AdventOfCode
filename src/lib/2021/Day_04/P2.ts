@@ -95,12 +95,8 @@ export default new Solution({
     day: 4,
     part: 2,
     parse(input) {
-        const lines = input.split("\n").map(x => x.trim());
-        const calledNums = lines
-            .shift()!
-            .trim()
-            .split(",")
-            .map(x => Number(x));
+        const lines = input.split("\n");
+        const calledNums = lines.shift()!.split(",").map(Number);
 
         return {
             lines,
