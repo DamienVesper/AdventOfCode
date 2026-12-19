@@ -1,55 +1,50 @@
-/* eslint-disable no-array-constructor */
-const path = require(`path`);
-const fs = require(`fs`);
+import { Solution } from "#utils/Solution.ts";
 
 class Bingo {
-    constructor() {
-        this.called = [];
-        this.boards = [];
+    called: number[] = [];
+    boards: Board[] = [];
+    winners: Board[] = [];
 
-        this.winners = [];
-    }
-
-    callNum = num => {
+    callNum(num: number): number | null {
         this.called.push(num);
         for (const board of [...this.boards.values()]) {
             board.apply(num);
-            if (board.bingo && !this.winners.includes(board)) this.winners.push(board);
+            if (board.bingo) this.winners.push(board);
         }
 
-        if (this.winners.length === this.boards.length) {
-            this.calculateWinner();
-            return true;
-        } else return false;
-    };
+        if (this.winners.length > 0) {
+            return this.calculateWinner();
+        } else return null;
+    }
 
-    calculateWinner = () => {
-        const board = this.winners[this.winners.length - 1];
+    calculateWinner(): number {
+        const board = this.winners[0];
         const result = board.unpicked.reduce((a, b) => a + b) * this.called[this.called.length - 1];
 
-        console.log(`Result: ${result}`);
-    };
+        return result;
+    }
 }
 
 class Board {
-    constructor(data) {
-        this.data = data;
-        this.bingo = false;
+    bingo = false;
+    called: number[] = [];
+    unpicked: number[];
 
-        this.called = [];
-        this.unpicked = [].concat(...this.data);
+    constructor(public data: number[][]) {
+        this.bingo = false;
+        this.unpicked = ([] as number[]).concat(...this.data);
     }
 
-    lookup = num => {
-        const nums = [].concat(...this.data);
+    lookup(num: number): [number, number] | undefined {
+        const nums = ([] as number[]).concat(...this.data);
         if (!nums.includes(num)) return undefined;
 
         for (let i = 0; i < 5; i++) {
             for (let j = 0; j < 5; j++) if (this.data[i][j] === num) return [i, j];
         }
-    };
+    }
 
-    apply = num => {
+    apply(num: number): void {
         if (this.unpicked.includes(num)) this.unpicked = this.unpicked.filter(x => x !== num);
         this.called.push(num);
 
@@ -92,24 +87,31 @@ class Board {
                 break;
             }
         }
-    };
+    }
 }
 
-const main = async () => {
-    fs.readFile(path.resolve(__dirname, `./input.txt`), `utf-8`, (err, data) => {
-        if (err) throw err;
-
-        const lines = data.split(`\n`).map(x => x.trim());
+export default new Solution({
+    year: 2021,
+    day: 4,
+    part: 1,
+    parse(input) {
+        const lines = input.split("\n").map(x => x.trim());
         const calledNums = lines
-            .shift()
+            .shift()!
             .trim()
-            .split(`,`)
-            .map(x => parseInt(x));
+            .split(",")
+            .map(x => Number(x));
 
+        return {
+            lines,
+            calledNums
+        };
+    },
+    run({ lines, calledNums }) {
         const bingo = new Bingo();
 
         lines.shift();
-        lines.push(``);
+        lines.push("");
 
         let tempBoard = [];
         for (const line of lines) {
@@ -121,9 +123,10 @@ const main = async () => {
 
         for (const num of calledNums) {
             const call = bingo.callNum(num);
-            if (call) break;
+            if (call !== null) return call;
         }
-    });
-};
 
-void main();
+        // this should never run
+        return "DNE";
+    }
+});

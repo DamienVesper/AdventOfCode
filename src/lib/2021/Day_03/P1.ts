@@ -1,19 +1,20 @@
-const fs = require(`fs`);
-const path = require(`path`);
+import { Solution } from "#utils/Solution.ts";
 
-const main = async () => {
-    fs.readFile(path.resolve(__dirname, `./input.txt`), `utf-8`, (err, data) => {
-        if (err) throw err;
-
-        const values = data.split(`\n`);
-
+export default new Solution({
+    year: 2021,
+    day: 3,
+    part: 1,
+    parse(input) {
+        return input.split("\n");
+    },
+    run(data) {
         let gamma = ``;
         let epsilon = ``;
 
-        const nums = [];
-        for (let i = 0; i < values[0].length; i++) nums.push([]);
+        const nums: number[][] = [];
+        for (let i = 0; i < data[0].length; i++) nums.push([]);
 
-        for (const number of values) {
+        for (const number of data) {
             for (let i = 0; i < number.length; i++) {
                 const num = parseInt(number[i]);
                 if (!isNaN(num)) nums[i].push(num);
@@ -38,8 +39,6 @@ const main = async () => {
             }
         }
 
-        console.log(`Result: ${parseInt(gamma, 2) * parseInt(epsilon, 2)}`);
-    });
-};
-
-void main();
+        return parseInt(gamma, 2) * parseInt(epsilon, 2);
+    }
+});
