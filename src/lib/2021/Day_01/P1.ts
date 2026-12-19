@@ -8,16 +8,12 @@ export default new Solution({
         return input.split("\n").map(x => Number(x));
     },
     run(data) {
-        data.pop();
-
         let ans = 0;
         let prevElevation: number | null = null;
 
         for (const elevation of data) {
-            if (prevElevation === null) {
-                prevElevation = elevation;
-                continue;
-            } else if (elevation > prevElevation) ans++;
+            if (prevElevation !== null && elevation > prevElevation) ans++;
+            prevElevation = elevation;
         }
 
         return ans;

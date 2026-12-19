@@ -16,8 +16,6 @@ export default new Solution({
             }));
     },
     run(data) {
-        data.pop();
-
         const pos = {
             x: 0,
             y: 0,

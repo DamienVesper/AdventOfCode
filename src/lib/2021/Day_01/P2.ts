@@ -8,8 +8,6 @@ export default new Solution({
         return input.split("\n").map(x => Number(x));
     },
     run(data) {
-        data.pop();
-
         let ans = 0;
         let prevElevationSum: number | null = null;
 
