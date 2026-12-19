@@ -13,6 +13,7 @@ path = [
     "**/.gitignore",
     "nginx.conf",
     "systemd.service",
+    ".templates/file.ts",
     "**/*.html",
     "**/*.json",
     "**/*.lock",

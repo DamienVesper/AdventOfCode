@@ -14,9 +14,9 @@
     "cli": "bun src/cli.ts",
     "fmt": "bun fmt",
     "fmt:ci": "bun fmt --check",
-    "lint": "oxlint",
-    "lint:ci": "oxlint --format=github --max-warnings=0",
-    "lint:fix": "oxlint --fix"
+    "lint": "bun lint --type-aware",
+    "lint:ci": "bun lint --format=github --max-warnings=0 --type-aware",
+    "lint:fix": "bun lint --fix --type-aware"
   },
   "dependencies": {
     "hjson": "^3.2.2"
@@ -24,11 +24,11 @@
   "devDependencies": {
     "@types/bun": "^1.4.5",
     "@types/hjson": "^2.4.6",
-    "oxfmt": "^0.82.0",
-    "oxlint": "^1.97.0",
-    "typescript": "^7.0.2"
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "typescript": "^7.1.2"
   },
   "engines": {
-    "bun": ">=1.4.5"
+    "bun": ">=1.5.0"
   }
 }
